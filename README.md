@@ -18,6 +18,7 @@
 <p align="center">
   <a href="#quick-start-docker">Quick start</a> ·
   <a href="#what-it-does">What it does</a> ·
+  <a href="#honest-feedback">Honest feedback</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#models">Models</a> ·
   <a href="#limitations">Limitations</a>
@@ -40,6 +41,31 @@
 | 📈 **Progress** | Trends for score, filler words, pace and clarity; personal goals; practice streaks; 15 achievements. |
 | 🌍 **English · Deutsch · اردو** | The whole app, the transcription and the filler-word detection in three languages. The local AI coach writes its feedback in your language. |
 | 🔒 **Private by design** | No account in the cloud, no API keys, no tracking. Recordings, transcripts and reports never leave your computer. |
+
+## Honest feedback
+
+A speaking coach is only useful if you can trust what it tells you. These are
+the places where that was harder than it looks, and what the app does about each.
+
+- **Filler words survive transcription.** Whisper, like most speech-to-text
+  models, tidies speech up, so "um" and "uh" often never reach the transcript.
+  A filler counter built on that transcript says everyone is flawless. The
+  transcription prompt pushes Whisper to keep them; a few still get dropped.
+- **Eye contact means the lens.** Looking at your own slides, just below the
+  webcam, counts as looking away. Live mode calibrates for your setup before
+  you start; uploaded videos cannot be calibrated.
+- **The AI coach only sees numbers.** The local model (qwen2.5:7b) never gets
+  the video or audio, only a list of numbered facts measured from them. Every
+  sentence it writes must cite those facts, and every number must appear in
+  them. Anything that fails the check is replaced by template text, so a report
+  never praises a gesture you didn't make. See
+  [`report_llm.py`](backend/app/pipeline/report_llm.py).
+- **No score beats a wrong score.** The phoneme model knows too little Urdu to
+  judge it fairly, so the pronunciation score is switched off for Urdu instead
+  of guessed.
+- **Estimates are labelled.** Pronunciation and body-language scores come with
+  a note saying they are estimates, and why (accent, glasses, lighting, camera
+  angle). Details in [Limitations](#limitations).
 
 ## Screenshots
 
