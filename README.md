@@ -11,6 +11,7 @@
 <p align="center">
   <img alt="Private: runs locally" src="https://img.shields.io/badge/private-runs%20locally-1f2a5a">
   <img alt="Cost: free" src="https://img.shields.io/badge/cost-free-2f55d4">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-555">
   <img alt="Languages: English, Deutsch, Urdu" src="https://img.shields.io/badge/languages-EN%20%C2%B7%20DE%20%C2%B7%20UR-c99a2e">
   <img alt="Stack: React, FastAPI, Whisper, MediaPipe, Ollama" src="https://img.shields.io/badge/stack-React%20%C2%B7%20FastAPI%20%C2%B7%20Whisper%20%C2%B7%20MediaPipe-555">
 </p>
@@ -221,4 +222,4 @@ AI coach (about 45 seconds).
 
 ## License
 
-Code: see the repository. Model licenses: [docs/models.md](docs/models.md).
+Code: [MIT](LICENSE). The models keep their own licenses, listed in [docs/models.md](docs/models.md).
