@@ -73,7 +73,7 @@ the places where that was harder than it looks, and what the app does about each
 <table>
   <tr>
     <td width="50%"><img src="docs/images/session.jpg" alt="Session report: video, the stave timeline with a tempo marking, pinned notes and the highlighted transcript"><br><sub><b>Session report.</b> The timeline as a stave, notes pinned to the video, transcript with fillers and pauses marked.</sub></td>
-    <td width="50%"><img src="docs/images/live-dark.jpg" alt="Live practice in dark mode with practice modes and the pace gauge"><br><sub><b>Live practice</b> in dark mode: seven modes, pace gauge, voice level and filler counter.</sub></td>
+    <td width="50%"><img src="docs/images/live-dark.jpg" alt="Live practice in dark mode with body tracking boxes on the speaker and the pace gauge"><br><sub><b>Live practice</b> in dark mode: posture and hand tracking on the camera, pace gauge and filler counter.</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/images/dashboard-urdu.jpg" alt="The dashboard in Urdu, laid out right to left"><br><sub><b>اردو.</b> The whole app switches to right to left with a Nastaliq font.</sub></td>
@@ -81,7 +81,7 @@ the places where that was harder than it looks, and what the app does about each
   </tr>
 </table>
 
-<sub>Screenshots use synthetic demo data.</sub>
+<sub>Screenshots use synthetic demo data and a 3D stand-in speaker.</sub>
 
 ## Quick start (Docker)
 
