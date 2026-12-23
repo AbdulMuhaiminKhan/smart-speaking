@@ -1,0 +1,1 @@
+var e=`/smart-speaking/`;export{e as t};

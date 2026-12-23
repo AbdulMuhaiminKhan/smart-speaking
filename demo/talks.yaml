@@ -1,0 +1,96 @@
+# Six practice talks for the demo site, written for it and read by a computer voice.
+# [1.5] is a pause in seconds. rate is Piper's length scale: lower is faster.
+# body: share of the time looking at the camera, slouching, moving hands, smiling.
+- id: 11111111-1111-4111-8111-000000000001
+  title: Why I started running
+  days_ago: 19
+  rate: 0.74
+  mode: free_talk
+  body: {eye: 0.46, slouch: 0.34, hands: 0.25, smile: 0.05}
+  text: >
+    So, um, hello everyone. Today I want to, um, talk about running, and, you know, why I started.
+    So basically last winter I was, um, I was sitting at my desk for, like, ten hours a day. [2.6]
+    And, uh, my back was basically hurting all the time, and I was, um, tired, like, all the time.
+    So a friend said, you know, just run around the block once, and I thought, um, that is basically nothing.
+    [3.1] But it was, uh, really hard. I had to stop, um, two times, and my neighbour, who is seventy, was faster than me.
+    So, um, the next day I went again, and, you know, the day after that too. And, uh, after a month I could run
+    five kilometres, like, without stopping. [2.4] So, um, what I want to say is, basically, start small, and, you know,
+    do it again tomorrow. Um, thank you.
+- id: 11111111-1111-4111-8111-000000000002
+  title: The library should open on Sundays
+  days_ago: 14
+  rate: 0.80
+  mode: free_talk
+  body: {eye: 0.55, slouch: 0.22, hands: 0.35, smile: 0.08}
+  text: >
+    Good morning. I want to, um, make one argument today. Our library should open on Sundays. [0.8]
+    Most students, um, work on Saturdays. So Sunday is the only day they can, uh, really study in peace.
+    And at home there is a flatmate, a television, and, you know, a kitchen that suddenly needs cleaning. [2.3]
+    Some people say, um, it is too expensive. But we do not need every floor. One reading room is enough,
+    and, uh, one person at the door. [0.7] The building is, like, heated on Sundays anyway, so the lights are the only extra cost.
+    So, um, here is what I am asking for. Try it for one term, count the people who come, and then decide.
+    If the room is empty, close it again. [0.6] I think, um, it will be full. Thank you.
+- id: 11111111-1111-4111-8111-000000000003
+  title: Mein Lieblingsplatz in der Stadt
+  days_ago: 9
+  lang: de
+  rate: 0.98
+  mode: free_talk
+  body: {eye: 0.61, slouch: 0.15, hands: 0.4, smile: 0.16}
+  text: >
+    Guten Tag. Ich möchte heute über meinen Lieblingsplatz sprechen. Das ist, ähm, eine kleine Bank am Kanal. [0.8]
+    Morgens ist dort fast niemand. Man hört nur das Wasser und manchmal, ähm, ein Fahrrad auf der Brücke. [0.7]
+    Ich habe die Bank im ersten Winter gefunden, als ich noch niemanden in der Stadt kannte.
+    Ich hatte mich verlaufen, und, ähm, es hat geregnet. Also habe ich mich hingesetzt und meinen Tee getrunken. [2.2]
+    Seitdem gehe ich jede Woche einmal hin. Manchmal lerne ich dort, und manchmal schaue ich nur den Booten zu.
+    Mein Tipp ist also ganz einfach. Sucht euch einen Ort, der nichts kostet, und geht regelmäßig hin. [0.6]
+    Vielen Dank.
+- id: 11111111-1111-4111-8111-000000000004
+  title: A pitch for a repair café
+  days_ago: 6
+  rate: 0.90
+  mode: elevator_pitch
+  target_seconds: 60
+  prompts: [{t: 0, text: Pitch a small idea that would improve your neighbourhood.}]
+  body: {eye: 0.68, slouch: 0.1, hands: 0.55, smile: 0.18}
+  text: >
+    Think of the last thing you threw away. [0.9] Was it really broken, or was it, um, just missing one screw?
+    I want to open a repair café in our community centre, one evening a month. [0.7]
+    You bring the lamp, the toaster or the bicycle. A volunteer sits down next to you and shows you how to fix it.
+    Nobody pays for the repair, and, uh, you leave knowing how to do it yourself next time. [0.8]
+    The room is free on Thursdays, and three neighbours have already offered their tools.
+    What I need from you is simple. Give me one evening in March to test the idea. [0.7]
+    If ten people come, we do it again. If nobody comes, you have lost one evening. Thank you.
+- id: 11111111-1111-4111-8111-000000000005
+  title: Opening of my thesis talk
+  days_ago: 1
+  rate: 0.95
+  mode: script
+  body: {eye: 0.77, slouch: 0.06, hands: 0.6, smile: 0.2}
+  script: >
+    Good afternoon, and welcome. My thesis asks one question. Can a small computer hear when a machine is about to fail?
+    Every factory has a person who can do this. They walk past a pump, stop, and say that it sounds wrong.
+    That person is usually right, and that person usually retires. I recorded forty hours of sound from two pumps.
+    I will start with the recordings. Then I will show you what the model learned.
+    And I will finish with the mistakes, because they taught me the most. Please keep your questions for the end.
+  text: >
+    Good afternoon, and welcome. [0.7] My thesis asks one question. Can a small computer hear when a machine is about to fail? [1.0]
+    Every factory has a person who can do this. They walk past a pump, stop, and say that it sounds wrong.
+    That person is usually right, [0.5] and that person usually retires. [0.9]
+    I recorded forty hours of sound, um, from two pumps. I will start with the recordings. Then I will show you what the model learned. [0.6]
+    And I will finish with the mistakes, because honestly they taught me the most.
+- id: 11111111-1111-4111-8111-000000000006
+  title: Why we should keep the night bus
+  days_ago: 0
+  rate: 0.96
+  mode: timed_pitch
+  target_seconds: 60
+  body: {eye: 0.82, slouch: 0.05, hands: 0.65, smile: 0.24}
+  text: >
+    It is two in the morning, and a nurse is walking home. [0.9] It takes her fifty minutes, because our town
+    wants to cancel the night bus. [0.8] The council says that only nine people use it. That is true.
+    But look at who they are. Two nurses, a baker, a cleaner, and students coming home from a late shift. [0.7]
+    These are the people who, um, keep the town running while the rest of us sleep. [0.8]
+    We do not need a big bus. A shared taxi on the same route, with the same ticket, would do the job. [0.7]
+    So I am asking you to vote for one small change. [0.5] Keep the route, and change the vehicle. [0.9]
+    Nine people sounds like a small number, until you are the one walking home. [0.6] Thank you.

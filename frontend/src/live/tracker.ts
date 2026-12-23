@@ -9,6 +9,14 @@ import {
   type HandLandmarkerResult,
   type PoseLandmarkerResult,
 } from '@mediapipe/tasks-vision'
+import { DEMO } from '../demo/env'
+
+// The demo site fetches the same files from their publishers instead of carrying 45 MB of them.
+const WASM = DEMO ? `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${__MEDIAPIPE__}/wasm` : '/mediapipe/wasm'
+const model = (name: string) =>
+  DEMO
+    ? `https://storage.googleapis.com/mediapipe-models/${name.replace('_lite', '')}/${name}/float16/latest/${name}.task`
+    : `/mediapipe/models/${name}.task`
 
 export interface TrackResult {
   pose: PoseLandmarkerResult | null
@@ -25,7 +33,7 @@ export class BodyTracker {
 
   static async create(): Promise<BodyTracker> {
     const t = new BodyTracker()
-    const fileset = await FilesetResolver.forVisionTasks('/mediapipe/wasm')
+    const fileset = await FilesetResolver.forVisionTasks(WASM)
     const make = async <T,>(fn: (delegate: 'GPU' | 'CPU') => Promise<T>): Promise<T> => {
       try {
         return await fn('GPU')
@@ -36,14 +44,14 @@ export class BodyTracker {
     ;[t.pose, t.face, t.hands] = await Promise.all([
       make((delegate) =>
         PoseLandmarker.createFromOptions(fileset, {
-          baseOptions: { modelAssetPath: '/mediapipe/models/pose_landmarker_lite.task', delegate },
+          baseOptions: { modelAssetPath: model('pose_landmarker_lite'), delegate },
           runningMode: 'VIDEO',
           numPoses: 1,
         }),
       ),
       make((delegate) =>
         FaceLandmarker.createFromOptions(fileset, {
-          baseOptions: { modelAssetPath: '/mediapipe/models/face_landmarker.task', delegate },
+          baseOptions: { modelAssetPath: model('face_landmarker'), delegate },
           runningMode: 'VIDEO',
           numFaces: 1,
           outputFaceBlendshapes: true,
@@ -52,7 +60,7 @@ export class BodyTracker {
       ),
       make((delegate) =>
         HandLandmarker.createFromOptions(fileset, {
-          baseOptions: { modelAssetPath: '/mediapipe/models/hand_landmarker.task', delegate },
+          baseOptions: { modelAssetPath: model('hand_landmarker'), delegate },
           runningMode: 'VIDEO',
           numHands: 2,
         }),
