@@ -17,6 +17,7 @@
 </p>
 
 <p align="center">
+  <b><a href="https://abdulmuhaiminkhan.github.io/smart-speaking/">Try the demo</a></b> ·
   <a href="#quick-start-docker">Quick start</a> ·
   <a href="#what-it-does">What it does</a> ·
   <a href="#honest-feedback">Honest feedback</a> ·
@@ -82,6 +83,14 @@ the places where that was harder than it looks, and what the app does about each
 </table>
 
 <sub>Screenshots use synthetic demo data and a 3D stand-in speaker.</sub>
+
+## Demo site
+
+[The demo](https://abdulmuhaiminkhan.github.io/smart-speaking/) is this app with six sample talks and no server. A
+computer voice reads the talks, and the reports are what the real analysis said about them. Nobody was on camera, so the
+body-language numbers are made up. Live practice tracks your camera in the browser, without speech feedback.
+
+`demo/make_data.py` makes the sample talks and `npm run build:demo` in `frontend/` builds the site into `docs/`.
 
 ## Quick start (Docker)
 

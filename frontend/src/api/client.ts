@@ -1,4 +1,5 @@
 // Typed client for the SmartSpeaking API. Mirrors backend/app/schemas.
+import { BASE, DEMO } from '../demo/env'
 
 export type SessionStatus = 'uploaded' | 'queued' | 'processing' | 'completed' | 'failed'
 export type SessionMode =
@@ -110,7 +111,7 @@ export const api = {
   getTranscript: (id: string) => request<Transcript>(`/api/sessions/${id}/results/transcript`),
   retry: (id: string) => request<PracticeSession>(`/api/sessions/${id}/retry`, { method: 'POST' }),
   deleteSession: (id: string) => request<void>(`/api/sessions/${id}`, { method: 'DELETE' }),
-  mediaUrl: (id: string) => `/api/sessions/${id}/media`,
+  mediaUrl: (id: string) => (DEMO ? `${BASE}talks/${id}.mp4` : `/api/sessions/${id}/media`),
   notes: (id: string) => request<Note[]>(`/api/sessions/${id}/annotations`),
   addNote: (id: string, t: number, text: string) => request<Note>(`/api/sessions/${id}/annotations`, jsonBody('POST', { t, text })),
   editNote: (id: string, noteId: string, t: number, text: string) =>
@@ -146,6 +147,11 @@ export interface UploadOptions {
 
 // XHR instead of fetch because fetch has no upload progress events.
 export function uploadSession(opts: UploadOptions): Promise<PracticeSession> {
+  if (DEMO) {
+    return Promise.reject(
+      new ApiError(0, 'demo', 'This demo can’t analyse your own recording. That needs the full app on your computer. Nothing was uploaded.'),
+    )
+  }
   const form = new FormData()
   form.append('file', opts.file, opts.filename)
   if (opts.title) form.append('title', opts.title)
@@ -334,7 +340,8 @@ export const reportApi = {
   getVoice: (id: string) => optional(request<VoiceResult>(`/api/sessions/${id}/results/voice`)),
   getBody: (id: string) => optional(request<BodyResult>(`/api/sessions/${id}/results/body`)),
   getVoiceEmotion: (id: string) => optional(request<VoiceEmotionResult>(`/api/sessions/${id}/results/voice_emotion`)),
-  pdfUrl: (id: string, lang?: string) => `/api/sessions/${id}/report.pdf${lang ? `?lang=${lang}` : ''}`,
+  pdfUrl: (id: string, lang?: string) =>
+    DEMO ? `${BASE}talks/${id}.pdf` : `/api/sessions/${id}/report.pdf${lang ? `?lang=${lang}` : ''}`,
 }
 
 // ---- Accounts and progress (Phase 6) ----

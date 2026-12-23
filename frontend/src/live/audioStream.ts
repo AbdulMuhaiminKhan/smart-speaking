@@ -58,7 +58,7 @@ export class LiveAudioStream {
     this.ctx = ctx
     // Browsers start an AudioContext paused unless a click allowed it; resume to be sure.
     if (ctx.state !== 'running') await ctx.resume()
-    await ctx.audioWorklet.addModule('/pcm-worklet.js')
+    await ctx.audioWorklet.addModule(`${import.meta.env.BASE_URL}pcm-worklet.js`)
     this.source = this.ctx.createMediaStreamSource(stream)
     this.node = new AudioWorkletNode(this.ctx, 'pcm-capture')
     this.node.port.onmessage = (e: MessageEvent<Float32Array>) => this.push(e.data)

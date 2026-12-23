@@ -282,12 +282,14 @@ export function DashboardPage() {
                 .map((s) => (
                   <li key={s.id}>
                     <Link to={`/sessions/${s.id}`} className="flex items-center justify-between gap-3 py-2 hover:text-brand-600">
-                      <span className="flex-1">{s.title}</span>
-                      {s.metrics?.wpm != null && (
-                        <span className="hidden text-xs text-slate-500 sm:inline">
-                          {Math.round(s.metrics.wpm)} {t('common.wpm')} · {t('trend.fillers_short', { n: (s.metrics.fillers_per_min ?? 0).toFixed(1) })}
-                        </span>
-                      )}
+                      <span className="min-w-0 flex-1">
+                        <span className="block">{s.title}</span>
+                        {s.metrics?.wpm != null && (
+                          <span className="block text-xs text-slate-500">
+                            {Math.round(s.metrics.wpm)} {t('common.wpm')} · {t('trend.fillers_short', { n: (s.metrics.fillers_per_min ?? 0).toFixed(1) })}
+                          </span>
+                        )}
+                      </span>
                       <span className={`font-semibold tabular-nums ${scoreColor(s.overall)}`}>
                         {s.overall !== null ? Math.round(s.overall) : '–'}
                       </span>
